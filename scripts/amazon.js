@@ -44,8 +44,9 @@ products.forEach((pdtObject,index)=>{
           <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${pdtObject.id}">
             Add to Cart
           </button>
-        </div>`;
-})
+        </div>`
+});
+const cartQuantityElement=document.querySelector('.cart-quantity');
 pdtGridElement.innerHTML=productsHTML;
 document.querySelectorAll('.js-add-to-cart').forEach((buttonElement)=>{
   buttonElement.addEventListener('click',()=>{
@@ -63,6 +64,11 @@ document.querySelectorAll('.js-add-to-cart').forEach((buttonElement)=>{
       quantity:1
       });
     }
+    let totalCartItems=0;
+    cart.forEach((cartProduct) => {
+      totalCartItems=totalCartItems+cartProduct.quantity;
+    });
+    cartQuantityElement.innerText=totalCartItems;
   });
 });
-console.log(cart);
+

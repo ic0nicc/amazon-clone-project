@@ -41,9 +41,28 @@ products.forEach((pdtObject,index)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${pdtObject.id}">
             Add to Cart
           </button>
         </div>`;
 })
 pdtGridElement.innerHTML=productsHTML;
+document.querySelectorAll('.js-add-to-cart').forEach((buttonElement)=>{
+  buttonElement.addEventListener('click',()=>{
+    const productId=buttonElement.dataset.productId;
+    let flag=false;
+    cart.forEach((cartProduct)=>{
+      if(cartProduct.productId===productId){
+        flag=true;
+        cartProduct.quantity++;
+      }
+    });
+    if(flag===false){
+      cart.push({
+      productId:productId,
+      quantity:1
+      });
+    }
+  });
+});
+console.log(cart);

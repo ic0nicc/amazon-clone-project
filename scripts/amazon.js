@@ -20,7 +20,7 @@ products.forEach((pdtObject,index)=>{
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-quantity-selector-${pdtObject.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -51,17 +51,19 @@ pdtGridElement.innerHTML=productsHTML;
 document.querySelectorAll('.js-add-to-cart').forEach((buttonElement)=>{
   buttonElement.addEventListener('click',()=>{
     const productId=buttonElement.dataset.productId;
+    const selectElement=document.querySelector(`.js-quantity-selector-${productId}`);
+    const selectQuantity=Number(selectElement.value);
     let flag=false;
     cart.forEach((cartProduct)=>{
       if(cartProduct.productId===productId){
         flag=true;
-        cartProduct.quantity++;
+        cartProduct.quantity=cartProduct.quantity+selectQuantity;
       }
     });
     if(flag===false){
       cart.push({
       productId:productId,
-      quantity:1
+      quantity:selectQuantity
       });
     }
     let totalCartItems=0;
@@ -72,3 +74,4 @@ document.querySelectorAll('.js-add-to-cart').forEach((buttonElement)=>{
   });
 });
 
+console.log(cart);

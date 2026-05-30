@@ -16,3 +16,10 @@ export function addToCart(productId){
       });
     }
 }
+export function removeFromCart(delPdtId){
+  cart.forEach((cartItem,index)=>{
+    if(cartItem.productId===delPdtId){
+      cart.splice(index,1);
+    }
+  });
+}

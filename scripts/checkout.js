@@ -101,8 +101,6 @@ function renderCheckoutPage(){
       removeFromCart(delPdtId);
       renderCheckoutPage();
     });
-
   });
 }
-
 renderCheckoutPage();

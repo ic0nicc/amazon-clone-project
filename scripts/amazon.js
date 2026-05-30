@@ -1,3 +1,4 @@
+import {cart} from '../data/cart.js';
 const pdtGridElement=document.querySelector('.js-products-grid');
 let productsHTML='';
 products.forEach((pdtObject,index)=>{

@@ -1,6 +1,10 @@
 import { cart,removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
+import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+import { deliveryOptions } from "../data/deliveryOptions.js";
 const orderSummaryElement=document.querySelector('.js-order-summary');
+
+
 
 
 function renderCheckoutPage(){
@@ -16,9 +20,20 @@ function renderCheckoutPage(){
         quantity=cartItem.quantity;
       }
     });
+    const pdt_delivery_id=cartItem.deliveryOptionId;
+    let matching_delivery_days=null;
+    deliveryOptions.forEach((deliveryOptions_object)=>{
+      if(deliveryOptions_object.id===pdt_delivery_id){
+        matching_delivery_days=deliveryOptions_object.deliveryDays;
+      }
+    })
+    const now=dayjs();
+    const req_date =now.add(matching_delivery_days,'days');
+    const req_string=req_date.format('dddd, MMMM D');
+
     checkoutHTML+=`<div class="cart-item-container">
               <div class="delivery-date">
-                Delivery date: Tuesday, June 21
+                Delivery date: ${req_string}
               </div>
 
               <div class="cart-item-details-grid">
@@ -49,45 +64,7 @@ function renderCheckoutPage(){
                   <div class="delivery-options-title">
                     Choose a delivery option:
                   </div>
-                  <div class="delivery-option">
-                    <input type="radio" checked
-                      class="delivery-option-input"
-                      name="delivery-option-1-${productId}">
-                    <div>
-                      <div class="delivery-option-date">
-                        Tuesday, June 21
-                      </div>
-                      <div class="delivery-option-price">
-                        FREE Shipping
-                      </div>
-                    </div>
-                  </div>
-                  <div class="delivery-option">
-                    <input type="radio"
-                      class="delivery-option-input"
-                      name="delivery-option-1-${productId}">
-                    <div>
-                      <div class="delivery-option-date">
-                        Wednesday, June 15
-                      </div>
-                      <div class="delivery-option-price">
-                        $4.99 - Shipping
-                      </div>
-                    </div>
-                  </div>
-                  <div class="delivery-option">
-                    <input type="radio"
-                      class="delivery-option-input"
-                      name="delivery-option-1-${productId}">
-                    <div>
-                      <div class="delivery-option-date">
-                        Monday, June 13
-                      </div>
-                      <div class="delivery-option-price">
-                        $9.99 - Shipping
-                      </div>
-                    </div>
-                  </div>
+                  ${deliveryOptionsHTML(productId,cartItem)}              
                 </div>
               </div>
             </div>`;
@@ -102,5 +79,46 @@ function renderCheckoutPage(){
       renderCheckoutPage();
     });
   });
+}
+
+function deliveryOptionsHTML(productId,cartItem){
+  const today=dayjs();
+  let deliveryOptionHTML='';
+  deliveryOptions.forEach((deliveryOption)=>{
+    let deliveryDays=deliveryOption.deliveryDays;
+    let deliveryDate=today.add(deliveryDays,'days');
+    let deliveryDateString=deliveryDate.format('dddd, MMMM D');
+    let deliveryPriceCent=deliveryOption.priceCents;
+    let deliveryPriceString=null;
+    if(deliveryPriceCent===0){
+      deliveryPriceString=`FREE Shipping`;
+    }
+    else{
+      deliveryPriceString=`$${deliveryPriceCent/100}- Shipping`;
+    }
+    const isChecked=deliveryOption.id===cartItem.deliveryOptionId;
+    let checkString;
+    if(isChecked){
+      checkString='checked';
+    }
+    else{
+      checkString='';
+    }
+    deliveryOptionHTML+=
+    `<div class="delivery-option">
+      <input type="radio" ${checkString}
+        class="delivery-option-input"
+        name="delivery-option-1-${productId}">
+      <div>
+        <div class="delivery-option-date">
+          ${deliveryDateString}
+        </div>
+        <div class="delivery-option-price">
+          ${deliveryPriceString}
+        </div>
+      </div>
+    </div>`;
+  });
+  return deliveryOptionHTML;
 }
 renderCheckoutPage();

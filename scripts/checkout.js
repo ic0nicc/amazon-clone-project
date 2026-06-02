@@ -76,6 +76,7 @@ function renderCheckoutPage(){
       const delPdtId=delElement.dataset.pdtId;
       removeFromCart(delPdtId);
       renderCheckoutPage();
+      calculatePayable();
     });
   });
 

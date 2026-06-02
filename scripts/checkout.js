@@ -1,4 +1,4 @@
-import { cart,removeFromCart } from "../data/cart.js";
+import { cart,removeFromCart, updateDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions } from "../data/deliveryOptions.js";
@@ -69,7 +69,6 @@ function renderCheckoutPage(){
               </div>
             </div>`;
   });
-  console.log(checkoutHTML);
   orderSummaryElement.innerHTML=checkoutHTML;
   document.querySelectorAll('.js-delete-quantity-link')
   .forEach((delElement)=>{
@@ -79,6 +78,18 @@ function renderCheckoutPage(){
       renderCheckoutPage();
     });
   });
+
+  document.querySelectorAll('.js-delivery-option')
+  .forEach((deliveryOptionElement)=>{    
+    deliveryOptionElement.addEventListener('click',()=>{
+      const deliveryOptionId=deliveryOptionElement.dataset.deliveryOptionId;
+      const productId=deliveryOptionElement.dataset.productId;
+      updateDeliveryOption(productId,deliveryOptionId);
+      calculatePayable();
+      renderCheckoutPage();
+    });
+  });
+
 }
 
 function deliveryOptionsHTML(productId,cartItem){
@@ -105,7 +116,8 @@ function deliveryOptionsHTML(productId,cartItem){
       checkString='';
     }
     deliveryOptionHTML+=
-    `<div class="delivery-option">
+    `<div class="delivery-option js-delivery-option"
+    data-product-id="${productId}" data-delivery-option-id="${deliveryOption.id}">
       <input type="radio" ${checkString}
         class="delivery-option-input"
         name="delivery-option-1-${productId}">
@@ -121,4 +133,65 @@ function deliveryOptionsHTML(productId,cartItem){
   });
   return deliveryOptionHTML;
 }
+function calculatePayable(){
+  const paymentSummaryElement=document.querySelector('.js-payment-summary');
+
+  let basePriceCents=0;
+  let shippingPriceCents=0;
+  let matchingProduct;
+  cart.forEach((cartItem)=>{
+    let productId=cartItem.productId;   
+    products.forEach((productItem)=>{
+      if(cartItem.productId===productItem.id){
+        matchingProduct=productItem;
+      }
+    });
+    basePriceCents=basePriceCents+(cartItem.quantity*matchingProduct.priceCents);
+    let matchingDeliveryOption;
+    deliveryOptions.forEach((deliveryOption)=>{
+      if(cartItem.deliveryOptionId===deliveryOption.id){
+        matchingDeliveryOption=deliveryOption;
+      }
+    });
+    shippingPriceCents=shippingPriceCents+(matchingDeliveryOption.priceCents);
+  });
+  const totalBeforeTaxCents=(shippingPriceCents+basePriceCents);
+  const taxCents=0.1*totalBeforeTaxCents;
+  const totalPayableCents=totalBeforeTaxCents+taxCents;
+  paymentSummaryElement.innerHTML=`
+    <div class="payment-summary-title">
+            Order Summary
+          </div>
+
+          <div class="payment-summary-row">
+            <div>Items (3):</div>
+            <div class="payment-summary-money">$${basePriceCents/100}</div>
+          </div>
+
+          <div class="payment-summary-row">
+            <div>Shipping &amp; handling:</div>
+            <div class="payment-summary-money">$${shippingPriceCents/100}</div>
+          </div>
+
+          <div class="payment-summary-row subtotal-row">
+            <div>Total before tax:</div>
+            <div class="payment-summary-money">$${totalBeforeTaxCents/100}</div>
+          </div>
+
+          <div class="payment-summary-row">
+            <div>Estimated tax (10%):</div>
+            <div class="payment-summary-money">$${taxCents/100}</div>
+          </div>
+
+          <div class="payment-summary-row total-row">
+            <div>Order total:</div>
+            <div class="payment-summary-money">$${totalPayableCents/100}</div>
+          </div>
+
+          <button class="place-order-button button-primary">
+            Place your order
+          </button>  
+  `;
+}
 renderCheckoutPage();
+calculatePayable();

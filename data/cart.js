@@ -41,3 +41,11 @@ export function removeFromCart(delPdtId){
 function saveToStorage(){
   localStorage.setItem('cart',JSON.stringify(cart));
 }
+export function updateDeliveryOption(productId, deliveryOptionId){
+  cart.forEach((cartItem)=>{
+    if(cartItem.productId===productId){
+      cartItem.deliveryOptionId=deliveryOptionId;
+    }
+  });
+  saveToStorage();
+}

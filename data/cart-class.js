@@ -1,8 +1,8 @@
 class Cart{
   cartItems=undefined;
-  localStorageKey=undefined;
+  #localStorageKey=undefined;
   constructor(localStorageKey){
-    this.localStorageKey=localStorageKey;
+    this.#localStorageKey=localStorageKey;
     this.loadFromStorage();
   }
   loadFromStorage(){
@@ -19,7 +19,7 @@ class Cart{
       }];
     }
   }
-  saveToStorage(){
+  #saveToStorage(){
     localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItems));
   }
   addToCart(productId){
@@ -37,7 +37,7 @@ class Cart{
         deliveryOptionId:'1'
         });
       }
-    this.saveToStorage();
+    this.#saveToStorage();
   }
   removeFromCart(delPdtId){
     this.cartItems.forEach((cartItem,index)=>{
@@ -45,7 +45,7 @@ class Cart{
         this.cartItems.splice(index,1);
       }
     });
-    this.saveToStorage();
+    this.#saveToStorage();
   }
   updateDeliveryOption(productId, deliveryOptionId){
     this.cartItems.forEach((cartItem)=>{
@@ -53,7 +53,7 @@ class Cart{
         cartItem.deliveryOptionId=deliveryOptionId;
       }
     });
-    this.saveToStorage();
+    this.#saveToStorage();
   }
 }
 

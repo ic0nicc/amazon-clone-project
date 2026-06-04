@@ -17,6 +17,19 @@ class Products{
   getPrice(){
     return `this.priceCents/100`;
   }
+  sizeChartHTML(){
+    return '';
+  }
+}
+class Clothing extends Products{
+  sizeChartLink;
+  constructor(pdtDeatils){
+    super(pdtDeatils);
+    this.sizeChartLink=pdtDeatils.sizeChartLink;
+  }
+  sizeChartHTML(){
+    return `<a href="${this.sizeChartLink}" target="_blank">Size Chart</a>`;
+  }
 }
 
 export const products = [
@@ -63,7 +76,7 @@ export const products = [
       "apparel",
       "mens"
     ],
-    type: "clothing",
+    type: "clothing",//discriminator property
     sizeChartLink: "images/clothing-size-chart.png"
   },
   {
@@ -679,5 +692,10 @@ export const products = [
     ]
   }
 ].map((pdtDeatils)=>{
- return new Products(pdtDeatils);
+  if(pdtDeatils.type==='clothing'){
+    return new Clothing(pdtDeatils);
+  }
+  else{
+    return new Products(pdtDeatils);
+  }
 });

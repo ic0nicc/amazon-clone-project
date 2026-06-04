@@ -36,6 +36,8 @@ products.forEach((pdtObject,index)=>{
             </select>
           </div>
 
+          ${pdtObject.sizeChartHTML()}
+
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">

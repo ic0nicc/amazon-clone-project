@@ -1,3 +1,24 @@
+class Products{
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+  constructor(pdtDetails){
+    this.id=pdtDetails.id;
+    this.image=pdtDetails.image;
+    this.name=pdtDetails.name;
+    this.rating=pdtDetails.rating;
+    this.priceCents=pdtDetails.priceCents
+  }
+  getStarUrl(){
+    return `images/ratings/rating-${this.rating.stars*10}.png`;
+  }
+  getPrice(){
+    return `this.priceCents/100`;
+  }
+}
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -657,4 +678,6 @@ export const products = [
       "mens"
     ]
   }
-];
+].map((pdtDeatils)=>{
+ return new Products(pdtDeatils);
+});

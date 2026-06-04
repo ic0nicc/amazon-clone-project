@@ -13,12 +13,12 @@ products.forEach((pdtObject,index)=>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${pdtObject.rating.stars*10}.png">
+              src="${pdtObject.getStarUrl()}">
             <div class="product-rating-count link-primary">${pdtObject.rating.count}</div>
           </div>
 
           <div class="product-price">
-            ${pdtObject.priceCents/100}
+            ${pdtObject.getPrice()}
           </div>
 
           <div class="product-quantity-container">

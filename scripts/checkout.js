@@ -4,7 +4,7 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOptions } from "../data/deliveryOptions.js";
 const orderSummaryElement=document.querySelector('.js-order-summary');
 
-import '../data/cart-class.js';
+import '../data/car.js';
 
 
 function renderCheckoutPage(){

@@ -38,7 +38,7 @@ export function removeFromCart(delPdtId){
   });
   saveToStorage();
 }
-function saveToStorage(){
+export function saveToStorage(){
   localStorage.setItem('cart',JSON.stringify(cart));
 }
 export function updateDeliveryOption(productId, deliveryOptionId){

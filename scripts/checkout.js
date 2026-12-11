@@ -99,7 +99,7 @@ function deliveryOptionsHTML(productId,cartItem){
   deliveryOptions.forEach((deliveryOption)=>{
     let deliveryDays=deliveryOption.deliveryDays;
     let deliveryDate=today.add(deliveryDays,'days');
-    let deliveryDateString=deliveryDate.format('dddd, MMMM D');
+    export let deliveryDateString=deliveryDate.format('dddd, MMMM D');
     let deliveryPriceCent=deliveryOption.priceCents;
     let deliveryPriceString=null;
     if(deliveryPriceCent===0){
@@ -158,7 +158,7 @@ function calculatePayable(){
   });
   const totalBeforeTaxCents=(shippingPriceCents+basePriceCents);
   const taxCents=0.1*totalBeforeTaxCents;
-  const totalPayableCents=totalBeforeTaxCents+taxCents;
+  export const totalPayableCents=totalBeforeTaxCents+taxCents;
   paymentSummaryElement.innerHTML=`
     <div class="payment-summary-title">
             Order Summary
